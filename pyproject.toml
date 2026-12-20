@@ -29,15 +29,16 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest==9.1.1"]
+# pytest 9 needs Python 3.10, so 3.9 gets an older one
+dev = ["pytest==9.1.1; python_version >= '3.10'", "pytest<9; python_version < '3.10'"]
 
 [project.scripts]
 indiavalidate = "indiavalidate.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/YOUR-USERNAME/indiavalidate"
-Source = "https://github.com/YOUR-USERNAME/indiavalidate"
-Issues = "https://github.com/YOUR-USERNAME/indiavalidate/issues"
+Homepage = "https://github.com/amanraghavkumar/indiavalidate"
+Source = "https://github.com/amanraghavkumar/indiavalidate"
+Issues = "https://github.com/amanraghavkumar/indiavalidate"
 
 [tool.setuptools.packages.find]
 where = ["src"]
