@@ -1,15 +1,19 @@
 import re
 
+from .result import ValidationResult
+
 # mobile number: 10 digits, first digit must be 6, 7, 8 or 9
 MOBILE_PATTERN = re.compile(r"^[6-9][0-9]{9}$")
 
 
-def clean_mobile(value):
+def check_mobile(value):
     if not isinstance(value, str):
-        return None
+        return ValidationResult(False, "must be a string")
 
     # remove spaces and hyphens from the number
     number = value.strip().replace(" ", "").replace("-", "")
+    if number == "":
+        return ValidationResult(False, "value is empty")
 
     # remove the prefix only when the total length is right
     # +91 gives 13 chars, 91 gives 12 chars, 0 gives 11 chars
@@ -20,11 +24,21 @@ def clean_mobile(value):
     elif number.startswith("0") and len(number) == 11:
         number = number[1:]
 
-    # after removing the prefix, it must be a proper 10 digit number
+    if not number.isdigit():
+        return ValidationResult(False, "must be digits only")
+    if len(number) != 10:
+        return ValidationResult(False, "must be 10 digits")
     if MOBILE_PATTERN.match(number) is None:
-        return None
-    return number
+        return ValidationResult(False, "first digit must be 6, 7, 8 or 9")
+    return ValidationResult(True, None, {"number": number})
 
 
 def is_valid_mobile(value):
-    return clean_mobile(value) is not None
+    return check_mobile(value).valid
+
+
+def clean_mobile(value):
+    result = check_mobile(value)
+    if not result.valid:
+        return None
+    return result.extra.get("number")

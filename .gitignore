@@ -1,5 +1,29 @@
+# virtual environments
 env/
 .venv/
+venv/
+
+# python cache
 __pycache__/
+*.py[cod]
+
+# build output
+build/
+dist/
 *.egg-info/
+
+# test cache
 .pytest_cache/
+
+# editors
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# secrets, never commit these
+.env
+*.token
+.pypirc
