@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=64.0"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "YOUR NAME", email = "you@example.com" }]
+authors = [{ name = "Aman Raghav", email = "amanraghav19722@gmail.com" }]
 keywords = ["india", "pan", "ifsc", "mobile", "pincode", "aadhaar", "gstin", "vehicle", "validation"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -38,7 +38,7 @@ indiavalidate = "indiavalidate.cli:main"
 [project.urls]
 Homepage = "https://github.com/amanraghavkumar/indiavalidate"
 Source = "https://github.com/amanraghavkumar/indiavalidate"
-Issues = "https://github.com/amanraghavkumar/indiavalidate"
+Issues = "https://github.com/amanraghavkumar/indiavalidate/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

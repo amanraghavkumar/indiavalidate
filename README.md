@@ -25,7 +25,7 @@ pip install indiavalidate
 Or from the source:
 
 ```
-git clone https://github.com/YOUR-USERNAME/indiavalidate.git
+git clone https://github.com/amanraghavkumar/indiavalidate
 cd indiavalidate
 python -m venv env
 env\Scripts\activate
