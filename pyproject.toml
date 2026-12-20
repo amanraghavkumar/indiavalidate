@@ -1,19 +1,27 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=64.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "indiavalidate"
-version = "0.1.0"
-description = "Validate the format of Indian IDs like PAN, IFSC, mobile, pincode"
+version = "0.2.0"
+description = "Check the format of Indian IDs like PAN, IFSC and mobile numbers"
 readme = "README.md"
 requires-python = ">=3.9"
+keywords = ["india", "pan", "ifsc", "mobile", "validation", "format"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+# no runtime dependencies, only standard library
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-
-[project.optional-dependencies]
-dev = ["pytest==9.1.1"]
