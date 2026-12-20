@@ -14,7 +14,8 @@ This part matters more than the usage section, so it comes first.
 - It cannot tell you if the ID belongs to the person who gave it to you. That needs the government database and consent.
 - State and RTO code lists can change. The GST state codes and pincode zones sit in the source as plain dictionaries. Codes have been added and removed in the past, so check them against the official list if you rely on them.
 - Old vehicle formats exist. The vehicle check covers the standard format and the BH series. Diplomatic plates, military plates and older formats are not covered, and the state code is not checked against a list.
-- A checksum only catches typing mistakes, not fake numbers. Roughly 1 in 10 random numbers passes a checksum by chance, so a valid Verhoeff or mod 36 check proves nothing about whether the number exists.
+- PAN is checked for format and holder type only. The last letter is not checked, because I could not find a public rule for it.
+- A checksum only catches typing mistakes, not fake numbers. About 1 in 10 random 12 digit numbers passes the Aadhaar (Verhoeff) check, and about 1 in 36 random strings of the right shape passes the GSTIN (mod 36) check. A valid checksum proves nothing about whether the number exists.
 
 ## Install
 
@@ -28,7 +29,8 @@ Or from the source:
 git clone https://github.com/amanraghavkumar/indiavalidate
 cd indiavalidate
 python -m venv env
-env\Scripts\activate
+env\Scripts\activate        # Windows
+source env/bin/activate     # Mac and Linux
 python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
@@ -150,7 +152,7 @@ Two things that apply everywhere. Lowercase and extra spaces are fine. If you pa
 
 ## CLI
 
-`pip install -e ".[dev]"` also gives you a command:
+Installing the package also gives you a command:
 
 ```
 indiavalidate pan ABCPE1234F
